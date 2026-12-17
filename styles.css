@@ -1,0 +1,147 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f0f4f8;
+    font-family: Arial, sans-serif;
+    color: #333333;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.header {
+    background-color: #002e5d;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.header h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.header p {
+    margin: 5px;
+}
+
+.navigation {
+    background-color: #212529;
+    text-align: center;
+    padding: 15px;
+}
+
+.navigation a {
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+    margin: 8px 15px;
+}
+
+.navigation a:hover {
+    text-decoration: underline;
+}
+
+.main {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.section {
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+}
+
+h2 {
+    color: #002e5d;
+    border-bottom: 2px solid lightblue;
+    padding-bottom: 10px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+ol {
+    padding-left: 30px;
+}
+
+.swim-photo {
+    display: block;
+    width: 450px;
+    max-width: 100%;
+    margin: 25px auto;
+    border-radius: 8px;
+}
+
+.caption {
+    text-align: center;
+    color: gray;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.swim-video {
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    margin: 25px auto;
+    border: none;
+}
+
+.tableau-container {
+    width: 100%;
+    overflow: auto;
+}
+
+.game-section {
+    background-color: #002e5d;
+    color: white;
+    text-align: center;
+    padding: 40px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.game-section h2 {
+    color: white;
+    border-bottom: none;
+}
+
+.button {
+    background-color: white;
+    color: #002e5d;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 25px;
+    display: inline-block;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.button:hover {
+    background-color: lightblue;
+}
+
+.footer {
+    background-color: #002e5d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.footer a {
+    color: white;
+    margin: 10px;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}

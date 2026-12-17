@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Swimming Race Simulator</title>
+
+    <style>
+        body {
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: navy;
+        }
+
+        .game {
+            background-color: white;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 25px;
+        }
+
+        .pool {
+            background-color: skyblue;
+            border: 4px solid navy;
+        }
+
+        .lane {
+            height: 65px;
+            border-bottom: 3px dashed white;
+            position: relative;
+            text-align: left;
+        }
+
+        .swimmer {
+            position: absolute;
+            left: 0%;
+            top: 25px;
+            font-size: 30px;
+            transform: scaleX(-1);
+        }
+
+        .player {
+            background-color: lightcyan;
+        }
+
+        button {
+            background-color: navy;
+            color: white;
+            padding: 12px 25px;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        select {
+            padding: 8px;
+        }
+
+        a {
+            color: navy;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>50 Freestyle Race Simulator</h1>
+
+    <p>Compete against three swimmers and try to win!</p>
+
+    <div class="game">
+
+        <p>
+            Press the spacebar or click the Swim button
+            repeatedly to move your swimmer.
+        </p>
+
+        <label>Difficulty:</label>
+
+        <select id="difficulty">
+            <option value="0.8">Easy</option>
+            <option value="1.1" selected>Medium</option>
+            <option value="1.5">Hard</option>
+        </select>
+
+        <p id="time">Race Time: 0.00 seconds</p>
+        <p id="best">Personal Best: --</p>
+
+        <div class="pool">
+
+            <div class="lane">
+                Lane 1 - Computer
+                <span class="swimmer" id="swimmer1">🏊</span>
+            </div>
+
+            <div class="lane player">
+                Lane 2 - YOU
+                <span class="swimmer" id="player">🏊</span>
+            </div>
+
+            <div class="lane">
+                Lane 3 - Computer
+                <span class="swimmer" id="swimmer2">🏊</span>
+            </div>
+
+            <div class="lane">
+                Lane 4 - Computer
+                <span class="swimmer" id="swimmer3">🏊</span>
+            </div>
+
+        </div>
+
+        <h2 id="message">Ready to race?</h2>
+
+        <button onclick="startRace()">Start / Restart</button>
+
+        <button onclick="swim()">SWIM</button>
+
+    </div>
+
+    <a href="scratch.html">Back to Swimming Page</a>
+
+    <script>
+
+        let player = 0;
+        let swimmer1 = 0;
+        let swimmer2 = 0;
+        let swimmer3 = 0;
+
+        let racing = false;
+        let waiting = false;
+        let finished = 0;
+
+        let startTime;
+        let raceTimer;
+        let startTimer;
+        let bestTime = 0;
+
+        function updatePositions() {
+
+            document.getElementById("player").style.left =
+                player * 0.9 + "%";
+
+            document.getElementById("swimmer1").style.left =
+                swimmer1 * 0.9 + "%";
+
+            document.getElementById("swimmer2").style.left =
+                swimmer2 * 0.9 + "%";
+
+            document.getElementById("swimmer3").style.left =
+                swimmer3 * 0.9 + "%";
+        }
+
+        function startRace() {
+
+            clearInterval(raceTimer);
+            clearTimeout(startTimer);
+
+            player = 0;
+            swimmer1 = 0;
+            swimmer2 = 0;
+            swimmer3 = 0;
+
+            finished = 0;
+            racing = false;
+            waiting = true;
+
+            updatePositions();
+
+            document.getElementById("time").innerHTML =
+                "Race Time: 0.00 seconds";
+
+            document.getElementById("message").innerHTML =
+                "Take Your Mark...";
+
+            let delay = Math.random() * 2000 + 1500;
+
+            startTimer = setTimeout(function() {
+
+                waiting = false;
+                racing = true;
+                startTime = Date.now();
+
+                document.getElementById("message").innerHTML =
+                    "GO!";
+
+                raceTimer = setInterval(moveComputer, 100);
+
+            }, delay);
+        }
+
+        function swim() {
+
+            if (waiting == true) {
+
+                clearTimeout(startTimer);
+
+                waiting = false;
+                racing = false;
+
+                document.getElementById("message").innerHTML =
+                    "False Start! Restart the race.";
+
+                return;
+            }
+
+            if (racing == true && player < 100) {
+
+                player = player + 2.8;
+
+                if (player >= 100) {
+
+                    player = 100;
+                    finished = finished + 1;
+
+                    let raceTime = (Date.now() - startTime) / 1000;
+
+                    document.getElementById("message").innerHTML =
+                        "You finished in position " + finished + " out of 4!";
+
+                    document.getElementById("time").innerHTML =
+                        "Race Time: " + raceTime.toFixed(2) + " seconds";
+
+                    if (bestTime == 0 || raceTime < bestTime) {
+
+                        bestTime = raceTime;
+
+                        document.getElementById("best").innerHTML =
+                            "Personal Best: " + bestTime.toFixed(2) + " seconds";
+                    }
+                }
+
+                updatePositions();
+            }
+        }
+
+        function moveComputer() {
+
+            let difficulty =
+                Number(document.getElementById("difficulty").value);
+
+            if (swimmer1 < 100) {
+
+                swimmer1 = swimmer1 +
+                    (Math.random() * 0.7 + 0.6) * difficulty;
+
+                if (swimmer1 >= 100) {
+                    swimmer1 = 100;
+                    finished = finished + 1;
+                }
+            }
+
+            if (swimmer2 < 100) {
+
+                swimmer2 = swimmer2 +
+                    (Math.random() * 0.7 + 0.6) * difficulty;
+
+                if (swimmer2 >= 100) {
+                    swimmer2 = 100;
+                    finished = finished + 1;
+                }
+            }
+
+            if (swimmer3 < 100) {
+
+                swimmer3 = swimmer3 +
+                    (Math.random() * 0.7 + 0.6) * difficulty;
+
+                if (swimmer3 >= 100) {
+                    swimmer3 = 100;
+                    finished = finished + 1;
+                }
+            }
+
+            if (player < 100) {
+
+                let time = (Date.now() - startTime) / 1000;
+
+                document.getElementById("time").innerHTML =
+                    "Race Time: " + time.toFixed(2) + " seconds";
+            }
+
+            updatePositions();
+
+            if (finished == 4) {
+
+                clearInterval(raceTimer);
+                racing = false;
+            }
+        }
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.code == "Space" &&
+                event.target.tagName != "SELECT") {
+
+                event.preventDefault();
+
+                if (event.repeat == false) {
+                    swim();
+                }
+            }
+        });
+
+    </script>
+
+</body>
+</html>
